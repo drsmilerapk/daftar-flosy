@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1556a6">
+<title>دفتر فلوسي</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231556a6'/%3E%3Cpath d='M24 28h52v48H24z' fill='white'/%3E%3Cpath d='M34 40h32M34 51h32M34 62h22' stroke='%231556a6' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f2f6fc;--surface:#fff;--surface2:#eaf2ff;--ink:#142943;--muted:#718198;
+  --line:#e2eaf4;--blue:#1556a6;--blue2:#2678d7;--sky:#dcecff;--green:#15966a;
+  --red:#d64c62;--amber:#bd7b19;--shadow:0 12px 30px rgba(24,65,112,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#eaf2fc 0,#f5f8fd 260px,var(--bg) 100%);color:var(--ink);font:15px/1.7 "Cairo",Tahoma,Arial,sans-serif;min-height:100vh}
+main{max-width:540px;margin:auto;padding:18px 16px 34px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 2px 18px}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#277bd6,#104783);display:grid;place-items:center;color:white;box-shadow:0 8px 18px #1556a633}
+.logo svg{width:26px;height:26px}
+h1{font-size:20px;line-height:1.3;margin:0;font-weight:900;letter-spacing:-.3px}
+.tagline{font-size:11px;color:var(--muted);margin-top:3px}
+.status-pill{font-size:11px;font-weight:700;color:var(--green);background:#e2f7ef;padding:6px 10px;border-radius:30px;white-space:nowrap}
+.hero{position:relative;overflow:hidden;color:#fff;border-radius:25px;padding:22px 21px 20px;background:linear-gradient(130deg,#123f78 0%,#1556a6 56%,#287ed5 100%);box-shadow:0 17px 34px #1556a62b}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff20;border-radius:50%;pointer-events:none}
+.hero:before{width:210px;height:210px;left:-72px;top:-105px}
+.hero:after{width:150px;height:150px;left:22px;bottom:-112px}
+.hero-label{font-size:13px;color:#d6e8ff;font-weight:600}
+.balance{font-size:36px;font-weight:900;line-height:1.35;margin:7px 0 12px;letter-spacing:.2px;direction:ltr;text-align:right}
+.balance small{font-size:17px;font-weight:700;margin-right:5px}
+.hero-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#d9eaff;font-size:11px;border-top:1px solid #ffffff2b;padding-top:12px}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 10px}
+.section-title h2{font-size:15px;font-weight:900;margin:0}
+.section-title span{font-size:11px;color:var(--muted)}
+.sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+.sum div{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:13px 13px 12px;box-shadow:0 5px 16px #1b4c8010;display:flex;flex-direction:column;gap:4px}
+.sum div:before{content:"";width:26px;height:4px;border-radius:9px;background:var(--accent,var(--blue));margin-bottom:3px}
+.sum span{font-size:12px;color:var(--muted);font-weight:700}
+.sum b{font-size:17px;font-weight:900;overflow-wrap:anywhere;direction:ltr;text-align:right}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:18px 0 14px;padding:6px;background:#e7effa;border:1px solid #dce7f5;border-radius:16px}
+.tabs button{min-width:0;padding:9px 3px;border:0;border-radius:11px;background:transparent;color:#62758d;font:700 11px/1.4 "Cairo",Tahoma,sans-serif;cursor:pointer;transition:.18s}
+.tabs button[aria-pressed="true"]{background:var(--blue);color:#fff;box-shadow:0 5px 12px #1556a633}
+.entry-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
+.entry-heading{font-size:14px;font-weight:900;margin:0 0 11px}
+form{display:grid;gap:9px}
+input{width:100%;font:600 14px "Cairo",Tahoma,sans-serif;color:var(--ink);background:#f7faff;border:1px solid #dce6f2;border-radius:13px;padding:12px 13px;outline:none;min-height:48px}
+input:focus{border-color:#6ba5e8;box-shadow:0 0 0 3px #2678d71a}
+input::placeholder{color:#94a3b7}
+button{font-family:inherit}
+#add{border:0;border-radius:13px;min-height:48px;background:linear-gradient(110deg,#1556a6,#287bd2);color:#fff;font-size:14px;font-weight:900;box-shadow:0 7px 15px #1556a629}
+#add:disabled{opacity:.5;box-shadow:none}
+#st{font-size:11px;color:var(--muted);margin:10px 3px 0;min-height:18px}
+.list-head{margin-top:20px}
+ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+li{display:flex;align-items:center;gap:9px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:11px 10px 11px 11px;box-shadow:0 5px 15px #1b4c8009}
+li span{flex:1;min-width:0;overflow-wrap:anywhere;font-size:13px;font-weight:800}
+li small{display:block;color:var(--muted);font-size:10px;font-weight:500;margin-top:2px}
+li b{font-size:13px;white-space:nowrap;direction:ltr}
+li button{border:1px solid var(--line);background:#f5f8fc;color:var(--blue);border-radius:9px;padding:5px 8px;font-size:10px;font-weight:800;white-space:nowrap}
+li button:last-child{color:var(--red)}
+li.done b,li.done span{text-decoration:line-through;opacity:.55}
+.empty{justify-content:center;color:var(--muted);font-size:12px!important;font-weight:600!important;padding:20px}
+@media(max-width:380px){main{padding-inline:12px}.balance{font-size:31px}.tabs{gap:3px}.tabs button{font-size:10px}.sum b{font-size:15px}}
+</style>
+</head>
+<body>
+<main>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 4.5h11.8A2.2 2.2 0 0 1 19 6.7v12.8H7.2A2.2 2.2 0 0 1 5 17.3V4.5Z" stroke="currentColor" stroke-width="1.8"/><path d="M5 7h11.5M9 11h6M9 14.5h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </div>
+      <div><h1>دفتر فلوسي</h1><div class="tagline">إدارة أموالك بشكل أوضح وأسهل</div></div>
+    </div>
+    <div class="status-pill">● حساباتي</div>
+  </header>
+
+  <section class="hero" aria-label="الرصيد الحالي">
+    <div class="hero-label">رصيدك الحالي</div>
+    <div class="balance" id="bal">0</div>
+    <div class="hero-foot"><span>إجمالي الداخل ناقص الخارج</span><span>جنيه مصري</span></div>
+  </section>
+
+  <div class="section-title"><h2>ملخص حساباتك</h2><span>نظرة سريعة</span></div>
+  <section class="sum" id="sum"></section>
+
+  <div class="section-title"><h2>إدارة العمليات</h2><span>اختار نوع العملية</span></div>
+  <nav class="tabs" id="tabs" aria-label="أنواع العمليات"></nav>
+
+  <section class="entry-card">
+    <h2 class="entry-heading">إضافة عملية جديدة</h2>
+    <form id="f">
+      <input id="a" inputmode="decimal" placeholder="المبلغ بالجنيه" aria-label="المبلغ" required>
+      <input id="n" maxlength="80" aria-label="البيان">
+      <button id="add" disabled>＋ إضافة العملية</button>
+    </form>
+    <div id="st" role="status">جاري التحميل…</div>
+  </section>
+
+  <div class="section-title list-head"><h2>سجل العمليات</h2><span>الأحدث أولاً</span></div>
+  <ul id="list"></ul>
+</main>
+<script>
+const K={in:["داخل","--in","جاي منين؟"],out:["خارج","--out","اتصرف في إيه؟"],owe:["عليا","--owe","مديون لمين؟"],lent:["ليا","--lent","اسم اللي مسلّفه"],mon:["شهري","--ink","المتطلب إيه؟ (إيجار، نت…)"]};
+const month=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)}, isDone=i=>i.t==="mon"?i.paid===month():i.done;
+const $=id=>document.getElementById(id), fmt=x=>x.toLocaleString("en",{maximumFractionDigits:2})+" ج";
+let type="in", items=[], col=null, armed=null;
+function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+function tabs(){
+ $("tabs").replaceChildren(...Object.keys(K).map(k=>{
+  const b=el("button",K[k][0]);b.type="button";b.style.setProperty("--c",`var(${K[k][1]})`);
+  b.setAttribute("aria-pressed",k===type);
+  b.onclick=()=>{type=k;armed=null;tabs();draw()};return b
+ }));
+ $("n").placeholder=K[type][2];$("n").required=type!=="in"&&type!=="out";
+}
+function draw(){
+ const tot=k=>items.filter(i=>i.t===k&&!isDone(i)).reduce((s,i)=>s+i.a,0);
+ const all=(k,f)=>items.filter(i=>i.t===k&&(!f||i.done)).reduce((s,i)=>s+i.a,0);
+ const inn=tot("in")+all("owe")+all("lent",true), out=tot("out")+all("lent")+all("owe",true);
+ $("bal").textContent=fmt(inn-out);
+ const labels={in:"إجمالي الداخل",out:"إجمالي الخارج",owe:"ديون عليك",lent:"ديون ليك",mon:"متبقي الالتزامات"};
+ $("sum").replaceChildren(...Object.keys(K).map(k=>{
+  const d=el("div");d.style.setProperty("--accent",`var(${K[k][1]})`);
+  const b=el("b",fmt(k==="in"?inn:k==="out"?out:tot(k)));
+  b.style.color=`var(${K[k][1]})`;d.append(el("span",labels[k]),b);return d
+ }));
+ const rows=items.filter(i=>i.t===type).sort((x,y)=>y.d-x.d);
+ $("list").replaceChildren(...rows.map(i=>{
+  const li=el("li",null,isDone(i)?"done":""), s=el("span",i.n||K[i.t][0]);
+  s.append(el("small",new Date(i.d).toLocaleDateString("ar-EG")));
+  li.append(s,el("b",fmt(i.a)));
+  if(i.t==="owe"||i.t==="lent"){const c=el("button",i.done?"إلغاء السداد":"اتسدد");c.onclick=()=>save({...i,done:!i.done});li.append(c)}
+  if(i.t==="mon"){const c=el("button",isDone(i)?"إلغاء الدفع":"اتدفع");c.onclick=()=>{c.disabled=true;pay(i)};li.append(c)}
+  const x=el("button",armed===i.id?"تأكيد المسح":"مسح");x.onclick=()=>{if(armed===i.id)remove(i.id);else{armed=i.id;draw()}};li.append(x);
+  return li
+ }));
+ if(!rows.length)$("list").append(el("li","مفيش عمليات في القسم ده لسه. ابدأ بإضافة أول عملية.","empty"));
+}
+async function pay(i){
+ const id="m-"+i.id+"-"+month();
+ if(isDone(i)){if(await remove(id))await save({...i,paid:""})}
+ else if(await save({id,t:"out",a:i.a,n:i.n,d:Date.now()}))await save({...i,paid:month()});
+ draw();
+}
+function local(){try{localStorage.setItem("money",JSON.stringify(items));return true}catch(e){return false}}
+const fail=()=>$("st").textContent="الحفظ فشل، جرّب تاني.";
+async function save(i){
+ const {id,...data}=i;
+ if(col){try{await col.doc(id).set(data);$("st").textContent=""}catch(e){fail();return false}}
+ items=items.filter(o=>o.id!==id).concat(i);if(!col&&!local())fail();draw();return true;
+}
+async function remove(id){
+ if(col){try{await col.doc(id).delete()}catch(e){fail();return false}}
+ items=items.filter(o=>o.id!==id);if(!col)local();draw();return true;
+}
+$("f").onsubmit=async e=>{
+ e.preventDefault();
+ const a=parseFloat($("a").value.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace("٫",".").replace(/[,٬\s]/g,""));
+ if(!(a>0)){$("st").textContent="اكتب مبلغ أكبر من صفر.";return}
+ $("add").disabled=true;
+ if(await save({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:type,a,n:$("n").value.trim(),d:Date.now()})){$("a").value="";$("n").value=""}
+ $("add").disabled=false;
+};
+function ready(msg){$("st").textContent=msg;$("add").disabled=false;draw()}
+function useLocal(){try{items=JSON.parse(localStorage.getItem("money"))||[]}catch(e){}ready("البيانات محفوظة على الموبايل ده بس.")}
+(async()=>{
+ tabs();draw();
+ if(!window.claude)return useLocal();
+ const db=await claude.use("db"), user=await claude.use("user");
+ if(!db||!user)return useLocal();
+ try{
+  col=db.collection("data/users/"+await user.id());
+  col.onSnapshot(s=>{items=s.docs.map(d=>({...d.data(),id:d.id}));ready("")},()=>{$("st").textContent="مقدرتش أحمّل البيانات. اقفل الصفحة وافتحها تاني."});
+ }catch(e){col=null;useLocal()}
+})();
+</script>
+</body>
+</html>
